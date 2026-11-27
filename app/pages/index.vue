@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { parseRunText, RunParseError } from '#shared/utils/runParser'
 const files = ref<File | null>(null)
 const runFile = useRunFile()
 const errorMessage = ref('')
@@ -12,13 +13,11 @@ watch(files, async(file) => {
 errorMessage.value = ''
 let parsed
 try {
-  parsed = JSON.parse(await file.text())
-} catch {
-  errorMessage.value = "Couldn't read that file. Is it a valid .run file?"
-  return
-}
-if (!parsed?.players?.length || !Array.isArray(parsed?.map_point_history)) {
-  errorMessage.value = "That file doesn't look like a Slay the Spire 2 run."
+  parsed = parseRunText(await file.text())
+} catch (error) {
+  errorMessage.value = error instanceof RunParseError
+    ? error.message
+    : "Couldn't read that file. Is it a valid .run file?"
   return
 }
 runFile.value = { name: file.name, data: parsed }
@@ -64,7 +63,6 @@ const exampleFileUpload = async () => {
       description=".run files are located in your Slay the Spire save folder"
       class="w-100 h-160 -translate-x-1"
       accept= ".run"
-      size=''
       :file-delete="false"
       :file-image="false"
       :icon="false"

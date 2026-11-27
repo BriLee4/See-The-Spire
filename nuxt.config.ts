@@ -1,7 +1,7 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: process.env.NODE_ENV !== 'production' },
-  modules: ['@nuxt/ui', "nitro-cloudflare-dev"],
+  modules: ['@nuxt/ui', '@nuxt/eslint', 'nitro-cloudflare-dev'],
   css: ['../assets/main.css'],
 
   runtimeConfig: {

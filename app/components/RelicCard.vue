@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import gsap from 'gsap'
-import type { Relic, Deck } from '~/types/run'
+import type { Relic, Deck } from '#shared/types/run'
 import { relicImageUrl, relicDisplayName, cardImageUrl, cardDisplayName } from '~/utils/assets'
 const props = defineProps<{ relics: Relic[]; deck: Deck[] }>()
 

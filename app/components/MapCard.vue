@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import type { translate } from '@nuxt/ui/runtime/utils/locale.js';
 import gsap from 'gsap'
-import type { FloorSummary } from '~/types/floorSummary'
+import type { FloorSummary } from '#shared/types/floorSummary'
 import { titleCase } from '~/utils/text'
 
 const props = defineProps<{ floors: FloorSummary[] }>()

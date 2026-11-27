@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Run } from '~/types/run'
+import type { Run } from '#shared/types/run'
 const router = useRouter()
 const runFile = useRunFile()
 const { runs, loadRuns } = useRuns()
